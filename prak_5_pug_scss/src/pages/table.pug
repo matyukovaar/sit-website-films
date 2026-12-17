@@ -1,0 +1,93 @@
+extends template
+
+block header-nav
+  nav.nav
+    +createMenu(dataMenu, 'Список фильмов')
+
+block content
+  div.table-page
+    h1.table-page__main-title Самые лучшие фильмы
+    h2.table-page__sub-title Страница с таблицей
+    hr.table-page__divider
+
+    details.table-page__details
+      summary.table-page__summary График
+      form.table-page__form
+        h4.table-page__form-title Значение по оси OX
+        p.table-page__form-group
+          label.table-page__label(for="type") Жанр
+          input.table-page__radio(type="radio", id="type", name="ox")
+        
+          label.table-page__label(for="country") Страна
+          input.table-page__radio(type="radio", id="country", name="ox")
+          
+          label.table-page__label(for="year") Год
+          input.table-page__radio(type="radio", id="year", name="ox")
+
+        h4.table-page__form-title Значение по оси OY
+        p.table-page__form-group
+          label.table-page__label(for="max_rating") Максимальный рейтинг
+          input.table-page__radio(type="radio", id="max_rating", name="oy")
+          
+          label.table-page__label(for="min_rating") Минимальный рейтинг
+          input.table-page__radio(type="radio", id="min_rating", name="oy")
+          
+          label.table-page__label(for="film_count") Количество фильмов
+          input.table-page__radio(type="radio", id="film_count", name="oy")
+        button.table-page__button(type="button", id="graphics_button") Построить
+      div.table-page__graphic 
+        | Здесь будет график
+
+    details.table-page__details
+      summary.table-page__summary Фильтр
+      form.table-page__form
+        p.table-page__form-group
+          label.table-page__label(for="filter_name") Название:
+          input.table-page__input(type="text", id="filter_name", name="filter_name")
+
+        p.table-page__form-group
+          label.table-page__label(for="filter_type") Жанр:
+          input.table-page__input(type="text", id="filter_type", name="filter_type")
+
+        p.table-page__form-group
+          label.table-page__label(for="filter_country") Страна:
+          input.table-page__input(type="text", id="filter_country", name="filter_country")
+
+        p.table-page__form-group
+          label.table-page__label(for="filter_city") Город:
+          input.table-page__input(type="text", id="filter_city", name="filter_city")
+
+        p.table-page__form-group
+          label.table-page__label(for="year_from") Год: от
+          input.table-page__input(type="number", id="year_from", min="1900", max="2026", name="year_from")
+          label.table-page__label(for="year_to") до
+          input.table-page__input(type="number", id="year_to", min="1900", max="2026", name="year_to")
+
+        p.table-page__form-group
+          label.table-page__label(for="rating_from") Рейтинг: от
+          input.table-page__input(type="number", id="rating_from", name="rating_from")
+          label.table-page__label(for="rating_to") до
+          input.table-page__input(type="number", id="rating_to", name="rating_to")
+        button.table-page__button(type="button", id="filters_button") Найти
+
+    details.table-page__details
+      summary.table-page__summary Сортировка
+      form.table-page__form
+        each level in ['first', 'second', 'third']
+          p.table-page__form-group
+            label.table-page__label(for="sort_" + level) #{level} уровень:
+            select.table-page__select(name="sort_" + level, id="sort_" + level)
+              option(value="none") Нет
+              option(value="name") Название
+              option(value="type") Жанр
+              option(value="country") Страна
+              option(value="city") Город
+              option(value="year") Год
+              option(value="rating") Рейтинг
+            label.table-page__label(for="sort_" + level + "_desc") по убыванию?
+            input.table-page__checkbox(type="checkbox", id="sort_" + level + "_desc", name="sort_" + level + "_desc", value="yes")
+        button.table-page__button(type="button", id="sort_button") Сортировать
+
+    h3.table-page__table-title Таблица
+    div.table-page__table-container
+      +createMoviesTable(tableColumns, tableRows)

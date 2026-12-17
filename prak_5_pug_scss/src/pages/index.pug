@@ -1,0 +1,39 @@
+extends template
+
+block header-nav
+  nav.nav
+    +createMenu(dataMenu, 'Главная страница')
+
+block content
+  div.gallery
+    each item, ind in topGallery
+      - const posMod = ind % 2 === 0 ? 'gallery__card--bottom' : 'gallery__card--top'
+      if ind === 0
+        a.gallery__card.gallery__card--linked(class=posMod, href=item.link)
+          img.gallery__img(src=require("../images/" + item.img), alt=item.alt)
+      else
+        div.gallery__card(class=posMod)
+          img.gallery__img(src=require("../images/" + item.img), alt=item.alt)
+
+  div.genres
+    each item in genresList
+      +createGenre(item)
+
+  div.main-content
+    div.main-content__column
+      each movie in leftMovies
+        +createMovieCard(movie, false)
+
+    div.main-content__article
+      h3.main-content__article-title= mainArticle.title
+      div.main-content__article-text
+        each pText in mainArticle.paragraphs
+          p.main-content__paragraph= pText
+      a.main-content__button(href="table.html") Подробнее &raquo;
+
+    div.main-content__column
+      each movie in rightMovies
+        +createMovieCard(movie, true)
+  div.new
+    h3.new__title Новый заголовок
+    p.new__text Какой-то текст
