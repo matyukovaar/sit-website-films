@@ -1,0 +1,36 @@
+mixin createMenu(menu, active)
+  each value, key in menu
+    if active == key
+      a.nav__link.nav__link--active(href=value)= key
+    else
+      a.nav__link(href=value)= key
+
+mixin createGenre(genre)
+  article.genre-card
+    div.genre-card__image
+      img.genre-card__img(src=require("../images/" + genre.img), alt=genre.title)
+    div.genre-card__text
+      h3.genre-card__title= genre.title
+      p.genre-card__desc= genre.desc
+
+mixin createMovieCard(movie, reverse = false)
+  article.movie-card(class=reverse ? 'movie-card--reverse' : '')
+    div.movie-card__image
+      img.movie-card__img(src=require("../images/" + movie.img), alt=movie.title)
+    div.movie-card__body
+      h2.movie-card__title= movie.title
+      p.movie-card__text= movie.text
+      a.movie-card__link(href=movie.link || "#") Подробнее &raquo;
+
+
+mixin createMoviesTable(columns, rows)
+  table.movies-table
+    thead.movies-table__head
+      tr.movies-table__row
+        each colName in columns
+          th.movies-table__cell.movies-table__cell--head= colName
+    tbody.movies-table__body
+      each row in rows
+        tr.movies-table__row
+          each item in row
+            td.movies-table__cell= item

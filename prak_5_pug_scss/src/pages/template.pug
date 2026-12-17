@@ -1,0 +1,21 @@
+include ../components/mixin.pug
+include ../components/data.pug
+
+doctype html
+html(lang="ru")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title #{title}
+  block variables 
+  body
+    header.header
+      div.header__logo= title
+      block header-nav
+
+    main.main
+      block content
+        h2 Заголовок из задания 2
+
+    footer.footer
+      p.footer__text Б9124-09.03.04(3) Матюкова Арина, 2026 г.

@@ -1,0 +1,25 @@
+extends template
+
+block append variables
+  - title = 'Фильм "' + filmInfo.title + '"'
+  - len = filmInfo.size
+block header-nav
+  nav.nav
+    +createMenu(dataMenu, 'О фильмах')
+
+block append content
+  
+  div.film-page
+    div.film-page__content
+      h1 Счетчик: #{len}
+
+      h3.film-page__movie-title= filmInfo.title
+
+      div.film-page__poster
+        img.film-page__poster-img(src=require("../images/" + filmInfo.img), alt=filmInfo.alt)
+      p.film-page__info-title Основная информация о фильме:
+      ol.film-page__info-list
+        each detail in filmInfo.details
+          li.film-page__info-item= detail
+      p.film-page__description= filmInfo.description
+
